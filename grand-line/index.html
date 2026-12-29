@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Grand Line — Become the Pirate King</title>
+  <link rel="stylesheet" href="./vendor/tabler-icons/tabler-icons.min.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Grand Line" />
+  <meta name="theme-color" content="#1b2a4a" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="rail">
+  <header class="poster" id="poster">
+    <div class="poster-top">
+      <span class="poster-wanted">WANTED</span>
+      <span class="poster-deadalive">DEAD OR ALIVE</span>
+      <button class="icon-btn helm-btn" id="helmBtn" title="The Helm (settings)" aria-label="The Helm (settings)"><i class="ti ti-settings" aria-hidden="true"></i></button>
+    </div>
+    <div class="poster-face" id="posterFace">☠</div>
+    <div class="poster-name" id="rankTitle">Stowaway</div>
+    <div class="poster-bounty-label">BOUNTY</div>
+    <div class="poster-bounty">
+      <span class="berry-sign">฿</span><span id="bountyNum">0</span>
+    </div>
+    <div class="rank-progress"><div class="rank-progress-fill" id="rankFill"></div></div>
+    <div class="rank-next" id="rankNext"></div>
+    <div class="wallet">
+      <i class="ti ti-coin"></i> <span id="berries">0</span> Berries
+      <span class="buff-chips" id="buffChips"></span>
+    </div>
+  </header>
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Main navigation">
+    <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-quarters" id="tab-quarters" data-goto="quarters"><i class="ti ti-anchor" aria-hidden="true"></i><span>Quarters</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-bounties" id="tab-bounties" data-goto="bounties"><i class="ti ti-flag" aria-hidden="true"></i><span>Bounties</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-duties" id="tab-duties" data-goto="duties"><i class="ti ti-checklist" aria-hidden="true"></i><span>Duties</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-log" id="tab-log" data-goto="log"><i class="ti ti-book" aria-hidden="true"></i><span>Log</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-pose" id="tab-pose" data-goto="pose"><i class="ti ti-map-2" aria-hidden="true"></i><span>Pose</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-hold" id="tab-hold" data-goto="hold"><i class="ti ti-diamond" aria-hidden="true"></i><span>Hold</span></button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="panel-haki" id="tab-haki" data-goto="haki"><i class="ti ti-bolt" aria-hidden="true"></i><span>Haki</span></button>
+  </nav>
+  </div>
+  <h1 class="visually-hidden">Grand Line — Become the Pirate King</h1>
+  <main id="screens">
+    <section class="screen" data-screen="quarters" role="tabpanel" id="panel-quarters" aria-labelledby="tab-quarters">
+      <h2 class="screen-title"><i class="ti ti-anchor"></i> Captain's Quarters</h2>
+      <div class="card today-band" id="todayBand">
+        <div class="today-streak" id="todayStreak"></div>
+        <div class="today-status" id="todayStatus"></div>
+      </div>
+      <div class="card streak-warn" id="streakWarn" hidden></div>
+      <div class="card first-move" id="firstMoveHint" hidden></div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-flag"></i> Open Bounties Today</div>
+        <ul class="mini-list" id="quartersBounties"></ul>
+        <button class="ghost-btn" data-goto="bounties">Go to the Bounty Board <i class="ti ti-arrow-right"></i></button>
+      </div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-feather"></i> Today's Log <span class="muted" id="quickLogStatus"></span></div>
+        <p class="prompt-hint" id="quickLogPrompt"></p>
+        <div class="weather-row" id="weatherRow">
+          <button class="weather-btn" data-mood="Sunny"><i class="ti ti-sun"></i> Sunny</button>
+          <button class="weather-btn" data-mood="Cloudy"><i class="ti ti-cloud"></i> Cloudy</button>
+          <button class="weather-btn" data-mood="Storm"><i class="ti ti-bolt"></i> Storm</button>
+        </div>
+        <textarea id="quickLog" class="log-textarea" placeholder="Captain's Log — even one line counts…" aria-label="Captain's Log entry"></textarea>
+        <div class="log-actions"><span class="muted">+15 ฿ · grants Morale</span><button class="primary-btn" id="quickLogSave"><i class="ti ti-device-floppy"></i> Save Log</button></div>
+        <form id="quickMemoryForm" class="memory-form quick-memory" autocomplete="off"><input type="text" id="quickMemoryText" placeholder="Quick memory… (+5 ฿)" maxlength="160" aria-label="Quick memory" /><button type="submit" class="primary-btn" aria-label="Save quick memory"><i class="ti ti-plus" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-plus"></i> Quick Bounty</div>
+        <form id="quickBountyForm" autocomplete="off"><input type="text" id="quickBountyTitle" placeholder="New bounty… press Enter" maxlength="120" aria-label="New bounty title" /></form>
+        <div class="quick-stat-row" id="quickStatRow"></div>
+        <p class="cat-desc" id="quickStatDesc"></p>
+      </div>
+      <div class="card dispatch-card" id="dispatchCard"></div>
+      <div class="zone-head"><i class="ti ti-chart-bar"></i> Your progress</div>
+      <div class="haki-grid" id="hakiGrid"></div>
+      <div class="card haki-foot">
+        <p class="muted" id="hakiSummary"></p>
+        <button class="ghost-btn" data-goto="haki">Haki Trees <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </section>
+    <section class="screen" data-screen="haki" hidden role="tabpanel" id="panel-haki" aria-labelledby="tab-haki">
+      <h2 class="screen-title"><i class="ti ti-bolt"></i> Haki Trees</h2>
+      <p class="screen-intro">Level-ups awaken Haki Points into one shared pool — capped for life. Each tree is a discipline; mastering one costs half of everything you'll ever awaken, so you can perfect two of the four. Choose your Haki.</p>
+      <div class="haki-trees" id="hakiTrees"></div>
+      <button class="ghost-btn" data-goto="quarters"><i class="ti ti-arrow-left"></i> Back to Quarters</button>
+    </section>
+    <section class="screen" data-screen="bounties" hidden role="tabpanel" id="panel-bounties" aria-labelledby="tab-bounties">
+      <h2 class="screen-title"><i class="ti ti-flag"></i> Bounty Board</h2>
+      <p class="screen-intro">Goal-oriented missions — the things you're working toward. Post a bounty, clear it, claim the reward.</p>
+      <div class="card bounty-streak-banner" id="bountyStreakBanner"></div>
+      <form class="add-bounty card" id="addBountyForm" autocomplete="off">
+        <input type="text" id="bountyTitle" placeholder="Name the bounty… (e.g. 30-min workout)" maxlength="120" required aria-label="Bounty title" />
+        <div class="add-row">
+          <select id="bountyStat" aria-label="Stat category"></select>
+          <select id="bountyTier" aria-label="Difficulty tier"></select>
+        </div>
+        <p class="cat-desc" id="bountyStatDesc"></p>
+        <details class="add-more">
+          <summary><i class="ti ti-settings-2" aria-hidden="true"></i> More options<span class="add-more-hint" id="bountyMoreHint"></span></summary>
+          <label class="health-check"><input type="checkbox" id="bountyHealth" /> <i class="ti ti-heart"></i> Health mission (Cook &amp; Doctor perks apply)</label>
+          <div class="add-row">
+            <label class="field-label">Due date <input type="date" id="bountyDue" aria-label="Due date (optional)" /></label>
+            <label class="field-label">Repeats
+              <select id="bountyRecurring" aria-label="Recurrence">
+                <option value="">One-time</option>
+                <option value="daily">Daily</option>
+                <option value="weekdays">Weekdays</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </label>
+          </div>
+        </details>
+        <div class="add-row">
+          <button type="submit" class="primary-btn"><i class="ti ti-plus"></i> Post Bounty</button>
+        </div>
+      </form>
+      <div class="board-controls">
+        <div class="filter-row" id="bountyStatusFilters"></div>
+        <div class="board-controls-row">
+          <label class="sort-label">Sort
+            <select id="bountySort" aria-label="Sort bounties by">
+              <option value="new">Newest</option>
+              <option value="due">By due date</option>
+              <option value="tier">By tier</option>
+            </select>
+          </label>
+          <button class="ghost-btn clear-done-btn" id="clearCompletedBtn" hidden><i class="ti ti-trash"></i> Clear completed</button>
+        </div>
+      </div>
+      <div class="filter-row" id="bountyFilters"></div>
+      <ul class="bounty-list" id="bountyList"></ul>
+    </section>
+    <section class="screen" data-screen="duties" hidden role="tabpanel" id="panel-duties" aria-labelledby="tab-duties">
+      <h2 class="screen-title"><i class="ti ti-checklist"></i> Ship Duties</h2>
+      <p class="screen-intro">Daily habits &amp; routines — lightweight and streak-focused. Working out, drinking water, journaling. Check in each day to keep the streak alive.</p>
+      <div id="wellnessCard"></div>
+      <ul class="duty-list" id="dutyList"></ul>
+      <form class="add-duty card" id="addDutyForm" autocomplete="off">
+        <div class="card-head"><i class="ti ti-plus"></i> New Ship Duty</div>
+        <input type="text" id="dutyTitle" placeholder="e.g. Stretch for 5 minutes" maxlength="80" required aria-label="Duty title" />
+        <div class="add-row">
+          <select id="dutyStat" aria-label="Stat category"></select>
+          <select id="dutyTier" aria-label="Reward tier"></select>
+          <button type="submit" class="primary-btn">Add</button>
+        </div>
+        <label class="health-check"><input type="checkbox" id="dutyHealth" /> <i class="ti ti-heart"></i> Health routine (feeds your Wellness card)</label>
+        <p class="cat-desc" id="dutyStatDesc"></p>
+      </form>
+    </section>
+    <section class="screen" data-screen="log" hidden role="tabpanel" id="panel-log" aria-labelledby="tab-log">
+      <h2 class="screen-title"><i class="ti ti-book"></i> Captain's Log</h2>
+      <div id="loreCard"></div>
+      <div id="shipLogCard"></div>
+      <div id="voyageMapCard"></div>
+      <div class="card insight-banner" id="insightBanner" hidden></div>
+      <div class="card log-composer">
+        <div class="card-head"><i class="ti ti-feather"></i> New Log Entry <span class="muted" id="composeStatus"></span></div>
+        <div class="compose-types" id="composeTypes" role="tablist" aria-label="Entry type">
+          <button type="button" class="compose-type" data-ltype="morning_intent" role="tab"><i class="ti ti-sunrise" aria-hidden="true"></i> Intent</button>
+          <button type="button" class="compose-type" data-ltype="evening_reflection" role="tab"><i class="ti ti-moon" aria-hidden="true"></i> Reflection</button>
+          <button type="button" class="compose-type" data-ltype="free_write" role="tab"><i class="ti ti-feather" aria-hidden="true"></i> Free Log</button>
+        </div>
+        <p class="prompt-hint" id="composePrompt"></p>
+        <textarea id="composeText" class="log-textarea" aria-label="Log entry"></textarea>
+        <div class="log-actions"><span class="muted" id="composeReward"></span><button class="primary-btn" id="composeSave"><i class="ti ti-device-floppy"></i> Save</button></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-cloud"></i> Weather — last 14 days</div>
+        <div class="mood-strip" id="moodStrip"></div>
+      </div>
+      <div class="card recap-card" id="recapCard">
+        <div class="card-head"><i class="ti ti-wind"></i> Weekly Voyage Recap <span class="muted">(+100 ฿, +50 XP, Tailwind buff)</span></div>
+        <p class="muted" id="recapStatus"></p>
+        <textarea id="recapText" class="log-textarea" placeholder="Look back on your week:&#10;1. Biggest win?&#10;2. What did you learn?&#10;3. What drained you?&#10;4. What are you grateful for?&#10;5. One focus for next week?" aria-label="Weekly recap"></textarea>
+        <div class="log-actions">
+          <span></span>
+          <button class="primary-btn" id="saveRecapBtn"><i class="ti ti-wind"></i> Log the Voyage</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-history"></i> The Captain's Log</div>
+        <div class="logbook-controls">
+          <input type="text" id="journalSearch" class="journal-search" placeholder="Search your log…" />
+          <input type="date" id="journalDate" class="journal-date" title="Filter by date" />
+          <button class="icon-btn" id="journalDateClear" title="Clear date" aria-label="Clear date filter"><i class="ti ti-x" aria-hidden="true"></i></button>
+        </div>
+        <div class="filter-row" id="journalFilters"></div>
+        <ul class="journal-feed" id="journalFeed"></ul>
+      </div>
+    </section>
+    <section class="screen" data-screen="pose" hidden role="tabpanel" id="panel-pose" aria-labelledby="tab-pose">
+      <h2 class="screen-title"><i class="ti ti-map-2"></i> Log Pose</h2>
+      <p class="screen-intro">Your voyage calendar. Every day you clear a bounty or write a log entry gets marked here — keep the course unbroken.</p>
+      <div class="card">
+        <div class="pose-head">
+          <button class="icon-btn" id="poseControlPrev" aria-label="Previous month"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
+          <span id="poseMonth"></span>
+          <button class="icon-btn" id="poseControlNext" aria-label="Next month"><i class="ti ti-chevron-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="pose-legend">Tap any day to revisit it.
+          <span class="pose-key"><span class="pose-key-dot teal"></span> logged</span>
+          <span class="pose-key"><span class="pose-key-dot red"></span> 3+ things</span>
+        </div>
+        <div class="pose-grid" id="poseGrid"></div>
+        <div class="pose-summary" id="poseSummary"></div>
+        <div class="pose-streak" id="poseStreak"></div>
+      </div>
+      <div class="card pose-day-detail" id="poseDayDetail" hidden></div>
+    </section>
+    <section class="screen" data-screen="hold" hidden role="tabpanel" id="panel-hold" aria-labelledby="tab-hold">
+      <h2 class="screen-title"><i class="ti ti-diamond"></i> Treasure Hold</h2>
+      <p class="screen-intro">Spend your Berries. Recruit crew to unlock features, buy new looks, and set real-world rewards to work toward.</p>
+      <nav class="hold-jump" id="holdJump" aria-label="Jump to a section of the Hold">
+        <button type="button" data-jump="holdVault">Vault</button>
+        <button type="button" data-jump="holdSpoils">Spoils</button>
+        <button type="button" data-jump="holdCrew">Crew</button>
+        <button type="button" data-jump="holdStores">Stores</button>
+        <button type="button" data-jump="holdThemes">Themes</button>
+        <button type="button" data-jump="holdShore">Shore leave</button>
+      </nav>
+      <div class="vault card" id="holdVault">
+        <div class="vault-title-row">
+          <span class="vault-title" id="vaultTitle">East Blue Pirate</span>
+          <span class="vault-berries-chip"><i class="ti ti-coins"></i> ฿<span id="vaultBerries">0</span></span>
+        </div>
+        <div class="vault-bounty-row">
+          <span class="vault-bounty-label">Bounty</span>
+          <span class="vault-bounty">฿<span id="vaultBounty">0</span></span>
+        </div>
+        <div class="vault-progress"><div class="vault-progress-fill" id="vaultTitleFill"></div></div>
+        <div class="vault-next" id="vaultNext"></div>
+      </div>
+      <div class="zone-head" id="holdSpoils"><i class="ti ti-award"></i> What you've earned</div>
+      <div class="card spoils-card">
+        <div class="card-head"><i class="ti ti-trophy"></i> Spoils of the Voyage <span class="muted">notoriety won on the seas</span></div>
+        <div class="spoils-sub">Epithets</div>
+        <ul class="trophy-grid" id="epithetList"></ul>
+      </div>
+      <div class="zone-head" id="holdCrew"><i class="ti ti-users"></i> Your crew</div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-anchor"></i> Recruit Crew <span class="muted">spend ฿ to bring nakama aboard</span></div>
+        <p class="crew-intro">Each crewmate unlocks a feature. Locked ones show what you'll get — recruit them with Berries to switch it on.</p>
+        <div class="crew-list" id="crewList"></div>
+      </div>
+      <div class="zone-head" id="holdStores"><i class="ti ti-briefcase"></i> Ship's stores</div>
+      <div class="card inventory-card">
+        <div class="card-head"><i class="ti ti-briefcase"></i> Ship's Stores <span class="muted">provisions stocked from your voyage</span></div>
+        <ul class="item-list" id="inventoryList"></ul>
+      </div>
+      <div class="zone-head" id="holdThemes"><i class="ti ti-anchor"></i> Make port — spend your plunder</div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-map-2"></i> World Themes <span class="muted">locations &amp; factions</span></div>
+        <ul class="theme-list" id="themeListWorld"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><i class="ti ti-flame"></i> Devil Fruit Powers <span class="muted">eat a fruit, take on its look</span></div>
+        <ul class="theme-list" id="themeListFruit"></ul>
+      </div>
+      <div class="card">
+        <div class="card-head" id="holdShore"><i class="ti ti-map-pin"></i> Shore Leave <span class="muted">cash your bounty in for real-world rewards</span></div>
+        <ul class="shop-list" id="shopList"></ul>
+        <form class="add-shop" id="addShopForm" autocomplete="off">
+          <input type="text" id="shopName" placeholder="Reward (e.g. buy that game)" maxlength="80" required />
+          <div class="add-row">
+            <input type="number" id="shopCost" placeholder="Cost in Berries" min="1" required />
+            <button type="submit" class="primary-btn">Add</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div class="toast-wrap" id="toastWrap" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="modal-backdrop" id="helmModal" hidden role="dialog" aria-modal="true" aria-labelledby="helmTitle">
+    <div class="modal">
+      <h3 id="helmTitle"><i class="ti ti-settings" aria-hidden="true"></i> The Helm</h3>
+      <p class="muted">Manage your voyage.</p>
+      <button class="ghost-btn" id="howToPlayBtn"><i class="ti ti-help-circle"></i> How to play (replay the intro)</button>
+      <button class="ghost-btn" id="exportBtn"><i class="ti ti-download"></i> Back up my voyage (export)</button>
+      <button class="ghost-btn" id="importBtn"><i class="ti ti-upload"></i> Restore from a backup (import)</button>
+      <input type="file" id="importFile" accept="application/json" hidden aria-label="Import backup file" />
+      <div class="backup-block">
+        <p class="backup-status muted">Auto-backup: <span id="backupStatus">off — your progress saves in this browser only</span></p>
+        <button class="ghost-btn" id="linkBackupBtn"><i class="ti ti-link"></i> Link a backup file (auto-save to disk)</button>
+        <button class="ghost-btn" id="reconnectBackupBtn" hidden><i class="ti ti-plug-connected"></i> Reconnect backup file</button>
+        <button class="ghost-btn" id="restoreBackupBtn"><i class="ti ti-file-import"></i> Restore from a linked file</button>
+        <button class="ghost-btn" id="unlinkBackupBtn" hidden><i class="ti ti-unlink"></i> Unlink backup file</button>
+      </div>
+      <button class="ghost-btn" id="installBtn" hidden><i class="ti ti-device-mobile"></i> Install on this device</button>
+      <div class="audio-block">
+        <p class="audio-block-label">Sound &amp; Music</p>
+        <button class="ghost-btn" id="audioBtn" hidden><i class="ti ti-music"></i> Sea ambient: off</button>
+        <label class="volume-row" for="audioVolumeSlider" id="audioVolumeRow" hidden>
+          <span class="volume-row-head">Ambient volume <span id="audioVolumeLabel">40%</span></span>
+          <input type="range" id="audioVolumeSlider" min="0" max="100" value="40" />
+        </label>
+        <button class="ghost-btn" id="sfxBtn"><i class="ti ti-bell-ringing"></i> Sound effects: on</button>
+      </div>
+      <button class="ghost-btn" id="remindBtn"><i class="ti ti-bell"></i> Streak alert: off</button>
+      <button class="ghost-btn danger" id="resetBtn"><i class="ti ti-trash"></i> Scuttle the ship (reset all data)</button>
+      <button class="ghost-btn" id="closeHelm">Close</button>
+      <p class="tiny muted">Grand Line • all data stored locally on this device • free forever ☠</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="onboardModal" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <div class="modal onboard-modal">
+      <div class="onboard-face">☠</div>
+      <h3 id="onboardTitle">Welcome aboard, Captain</h3>
+      <p class="muted onboard-lede">Grand Line turns your real-life goals into a pirate voyage. Here's the whole loop in five lines:</p>
+      <ul class="onboard-list">
+        <li><i class="ti ti-flag" aria-hidden="true"></i><div><strong>Bounties</strong> are your goals &amp; one-off missions. Clear one to claim its reward.</div></li>
+        <li><i class="ti ti-checklist" aria-hidden="true"></i><div><strong>Duties</strong> are daily habits. Check in each day to keep your streak alive.</div></li>
+        <li><i class="ti ti-coin" aria-hidden="true"></i><div><strong>Berries (฿)</strong> are your spending money — cash them in the Hold for real-world rewards, themes &amp; crew.</div></li>
+        <li><i class="ti ti-bolt" aria-hidden="true"></i><div><strong>XP &amp; Haki</strong> — clearing missions levels your four stats, awakening Haki Points to spend on skill trees.</div></li>
+        <li><i class="ti ti-skull" aria-hidden="true"></i><div><strong>Bounty score (☠)</strong> is your reputation. Raise it to climb from rookie to Pirate King.</div></li>
+      </ul>
+      <p class="tiny muted">Tip: you can reopen this anytime from the Helm <i class="ti ti-settings" aria-hidden="true"></i></p>
+      <button class="primary-btn onboard-start" id="onboardStart"><i class="ti ti-sailboat" aria-hidden="true"></i> Set sail</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <h3 id="confirmTitle"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Are you sure?</h3>
+      <p class="muted" id="confirmMsg"></p>
+      <button class="ghost-btn danger" id="confirmYes">Confirm</button>
+      <button class="ghost-btn" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+<script src="js/economy.js"></script>
+<script src="js/state.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

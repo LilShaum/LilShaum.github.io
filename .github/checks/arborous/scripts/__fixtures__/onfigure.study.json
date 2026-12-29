@@ -1,0 +1,737 @@
+{
+ "schema_version": "1.0",
+ "metadata": {
+  "title": "Answered on the figure (test lecture)",
+  "course_code": "TEST100",
+  "subject": "Mixed",
+  "description": "A made-up lecture holding every kind of card that is answered on its figure, so the app check meets each one.",
+  "tags": [
+   "test"
+  ],
+  "total_items": 8,
+  "item_counts": {
+   "graphic": 8
+  }
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Answered on the figure",
+   "description": "One of each",
+   "order": 1,
+   "items": [
+    {
+     "id": "a_push",
+     "type": "graphic",
+     "title": "A kettle that cuts itself off",
+     "purpose": "know",
+     "why": "Made up, to be answered on the figure.",
+     "diagram": {
+      "kind": "flow",
+      "parts": [
+       {
+        "id": "heat",
+        "label": "Heater power"
+       },
+       {
+        "id": "water",
+        "label": "Water temperature"
+       },
+       {
+        "id": "switch",
+        "label": "Cut-out switch"
+       }
+      ],
+      "links": [
+       {
+        "from": "heat",
+        "to": "water",
+        "effect": "raises",
+        "label": "warms"
+       },
+       {
+        "from": "water",
+        "to": "switch",
+        "effect": "raises",
+        "label": "trips"
+       },
+       {
+        "from": "switch",
+        "to": "heat",
+        "kind": "blocks",
+        "label": "cuts"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a_trace",
+     "type": "graphic",
+     "title": "Two bells into one house",
+     "purpose": "know",
+     "why": "Made up, to be answered on the figure.",
+     "diagram": {
+      "kind": "flow",
+      "parts": [
+       {
+        "id": "f",
+        "label": "Front bell"
+       },
+       {
+        "id": "b",
+        "label": "Back bell"
+       },
+       {
+        "id": "w",
+        "label": "Hall wire"
+       },
+       {
+        "id": "c",
+        "label": "Chime"
+       },
+       {
+        "id": "l",
+        "label": "Lamp"
+       }
+      ],
+      "links": [
+       {
+        "from": "f",
+        "to": "w"
+       },
+       {
+        "from": "w",
+        "to": "c"
+       },
+       {
+        "from": "c",
+        "to": "l"
+       },
+       {
+        "from": "b",
+        "to": "l"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a_stall",
+     "type": "graphic",
+     "title": "A washing machine",
+     "purpose": "know",
+     "why": "Made up, to be answered on the figure.",
+     "diagram": {
+      "kind": "cycle",
+      "parts": [
+       {
+        "id": "fill",
+        "label": "1 Filling"
+       },
+       {
+        "id": "wash",
+        "label": "2 Washing"
+       },
+       {
+        "id": "drain",
+        "label": "3 Draining"
+       },
+       {
+        "id": "spin",
+        "label": "4 Spinning"
+       }
+      ],
+      "links": [
+       {
+        "from": "fill",
+        "to": "wash",
+        "label": "float switch trips"
+       },
+       {
+        "from": "wash",
+        "to": "drain",
+        "label": "timer runs out"
+       },
+       {
+        "from": "drain",
+        "to": "spin",
+        "label": "pressure sensor reads empty"
+       },
+       {
+        "from": "spin",
+        "to": "fill",
+        "label": "next load added"
+       }
+      ]
+     }
+    },
+    {
+     "id": "a_fill",
+     "type": "graphic",
+     "title": "Two kinds of kettle",
+     "purpose": "know",
+     "why": "Made up, to be answered on the figure.",
+     "diagram": {
+      "kind": "compare",
+      "columns": [
+       {
+        "label": "Electric"
+       },
+       {
+        "label": "Stove-top"
+       }
+      ],
+      "rows": [
+       {
+        "label": "Heat source",
+        "values": [
+         "Element",
+         "Flame"
+        ],
+        "why": "The element sits in the water; the flame heats from below."
+       },
+       {
+        "label": "How it ends",
+        "values": [
+         "A switch cuts the power once steam reaches it, with nobody there.",
+         "It whistles until someone lifts it off the flame by hand."
+        ],
+        "why": "Only one of them senses its own steam."
+       }
+      ]
+     }
+    },
+    {
+     "id": "a_scene",
+     "type": "graphic",
+     "title": "An order in a kitchen",
+     "purpose": "know",
+     "why": "Made up, to be answered on the figure.",
+     "diagram": {
+      "kind": "scene",
+      "grid": [
+       3,
+       1
+      ],
+      "focus": "order",
+      "places": [
+       {
+        "id": "counter",
+        "label": "Counter",
+        "at": [
+         0,
+         0
+        ]
+       },
+       {
+        "id": "grill",
+        "label": "Grill",
+        "at": [
+         1,
+         0
+        ]
+       },
+       {
+        "id": "pass",
+        "label": "Pass",
+        "at": [
+         2,
+         0
+        ],
+        "to": "out to the pass"
+       }
+      ],
+      "paths": [
+       {
+        "from": "counter",
+        "to": "grill"
+       },
+       {
+        "from": "grill",
+        "to": "pass"
+       }
+      ],
+      "things": [
+       {
+        "id": "order",
+        "name": "the order",
+        "chip": "order"
+       },
+       {
+        "id": "slip",
+        "name": "the slip",
+        "chip": "slip"
+       }
+      ],
+      "start": {
+       "order": "counter",
+       "slip": "counter"
+      },
+      "agents": [
+       {
+        "name": "Gas",
+        "role": "needed"
+       }
+      ],
+      "steps": [
+       {
+        "name": "The slip prints",
+        "moves": [
+         {
+          "thing": "slip",
+          "to": "pass"
+         }
+        ],
+        "note": "The slip goes ahead of the food."
+       },
+       {
+        "name": "The order is cooked",
+        "cue": "the cook takes it",
+        "moves": [
+         {
+          "thing": "order",
+          "to": "grill"
+         }
+        ],
+        "by": "Gas",
+        "note": "Cooking needs the gas on."
+       },
+       {
+        "name": "The order is served",
+        "cue": "the cook plates it",
+        "moves": [
+         {
+          "thing": "order",
+          "to": "pass"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "a_rebuild",
+     "type": "graphic",
+     "title": "From interest rates to prices",
+     "why": "Follow a rate cut through borrowing and spending to jobs and prices.",
+     "purpose": "know",
+     "diagram": {
+      "kind": "flow",
+      "parts": [
+       {
+        "id": "rate",
+        "label": "Interest rate",
+        "note": "Set by the central bank."
+       },
+       {
+        "id": "borrow",
+        "label": "Borrowing",
+        "note": "Cheaper money means more loans."
+       },
+       {
+        "id": "spend",
+        "label": "Spending",
+        "note": "Loans are spent on homes and machines."
+       },
+       {
+        "id": "jobs",
+        "label": "Employment",
+        "note": "Firms hire to meet demand."
+       },
+       {
+        "id": "prices",
+        "label": "Prices",
+        "note": "More demand pushes prices up."
+       }
+      ],
+      "links": [
+       {
+        "from": "rate",
+        "to": "borrow",
+        "kind": "blocks",
+        "label": "raises cost of"
+       },
+       {
+        "from": "borrow",
+        "to": "spend"
+       },
+       {
+        "from": "spend",
+        "to": "jobs"
+       },
+       {
+        "from": "spend",
+        "to": "prices"
+       }
+      ],
+      "what_ifs": [
+       {
+        "ask": "What if banks stop lending?",
+        "breaks": [
+         "borrow"
+        ],
+        "then": "Spending falls, so hiring slows and prices stop rising."
+       },
+       {
+        "ask": "What if spending stops reaching prices, as in a slump with idle factories?",
+        "breaks": [
+         "spend>prices"
+        ],
+        "affects": [
+         "prices"
+        ],
+        "then": "Spending can rise without pushing prices up, so jobs grow alone."
+       },
+       {
+        "ask": "What if firms cannot hire?",
+        "breaks": [
+         "jobs"
+        ],
+        "then": "Extra spending only raises prices: employment cannot follow."
+       }
+      ]
+     },
+     "source_page": "slide 9"
+    },
+    {
+     "id": "a_sketch",
+     "type": "graphic",
+     "title": "An action potential and the channels behind it",
+     "why": "Read the voltage and both conductances at the same moment: the spike follows Na⁺ in, then K⁺ out.",
+     "purpose": "know",
+     "diagram": {
+      "kind": "process",
+      "time": {
+       "from": 0,
+       "to": 5,
+       "unit": "ms",
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "traces": [
+       {
+        "id": "vm",
+        "label": "Membrane potential",
+        "unit": "mV",
+        "min": -90,
+        "max": 40,
+        "points": [
+         [
+          0,
+          -70
+         ],
+         [
+          0.9,
+          -68
+         ],
+         [
+          1,
+          -55
+         ],
+         [
+          1.3,
+          30
+         ],
+         [
+          1.6,
+          10
+         ],
+         [
+          2.2,
+          -60
+         ],
+         [
+          2.6,
+          -82
+         ],
+         [
+          3.6,
+          -74
+         ],
+         [
+          5,
+          -70
+         ]
+        ]
+       },
+       {
+        "id": "gna",
+        "label": "Na⁺ conductance",
+        "min": 0,
+        "max": 1,
+        "digits": 2,
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0.05
+         ],
+         [
+          1.25,
+          1
+         ],
+         [
+          1.6,
+          0.1
+         ],
+         [
+          2,
+          0
+         ],
+         [
+          5,
+          0
+         ]
+        ]
+       },
+       {
+        "id": "gk",
+        "label": "K⁺ conductance",
+        "min": 0,
+        "max": 1,
+        "digits": 2,
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          1.2,
+          0.05
+         ],
+         [
+          1.8,
+          0.8
+         ],
+         [
+          2.5,
+          0.5
+         ],
+         [
+          3.6,
+          0.05
+         ],
+         [
+          5,
+          0
+         ]
+        ]
+       }
+      ],
+      "phases": [
+       {
+        "name": "Resting",
+        "short": "Rest",
+        "from": 0,
+        "to": 1,
+        "note": "Leak K⁺ channels hold the membrane near −70 mV."
+       },
+       {
+        "name": "Depolarisation",
+        "short": "Rise",
+        "from": 1,
+        "to": 1.3,
+        "note": "Past threshold, voltage-gated Na⁺ channels open and Na⁺ rushes in."
+       },
+       {
+        "name": "Repolarisation",
+        "short": "Fall",
+        "from": 1.3,
+        "to": 2.4,
+        "note": "Na⁺ channels inactivate and K⁺ channels open; K⁺ leaves."
+       },
+       {
+        "name": "Hyperpolarisation",
+        "short": "Undershoot",
+        "from": 2.4,
+        "to": 3.6,
+        "note": "K⁺ channels close slowly, so the inside dips below rest."
+       },
+       {
+        "name": "Return to rest",
+        "short": "Rest",
+        "from": 3.6,
+        "to": 5
+       }
+      ],
+      "variants": [
+       {
+        "id": "ttx",
+        "label": "Na⁺ channels blocked",
+        "note": "With Na⁺ channels blocked the stimulus brings no spike: the rise needs Na⁺ in.",
+        "traces": {
+         "vm": [
+          [
+           0,
+           -70
+          ],
+          [
+           0.9,
+           -68
+          ],
+          [
+           1,
+           -58
+          ],
+          [
+           1.5,
+           -66
+          ],
+          [
+           5,
+           -70
+          ]
+         ],
+         "gna": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ],
+         "gk": [
+          [
+           0,
+           0
+          ],
+          [
+           5,
+           0
+          ]
+         ]
+        },
+        "phases": [
+         {
+          "name": "No action potential",
+          "from": 0,
+          "to": 5
+         }
+        ]
+       }
+      ],
+      "base_label": "Normal",
+      "start": 1.15
+     },
+     "source_page": 1
+    },
+    {
+     "id": "a_arrows",
+     "type": "graphic",
+     "title": "Hydroxide and bromomethane (SN2)",
+     "purpose": "know",
+     "why": "One step: the nucleophile arrives as the leaving group goes.",
+     "diagram": {
+      "kind": "mechanism",
+      "atoms": [
+       {
+        "id": "Ho",
+        "el": "H",
+        "at": [
+         0,
+         1
+        ]
+       },
+       {
+        "id": "O",
+        "el": "O",
+        "at": [
+         1,
+         1
+        ],
+        "charge": -1
+       },
+       {
+        "id": "C",
+        "el": "C",
+        "at": [
+         3,
+         1
+        ]
+       },
+       {
+        "id": "H1",
+        "el": "H",
+        "at": [
+         3,
+         0
+        ]
+       },
+       {
+        "id": "H2",
+        "el": "H",
+        "at": [
+         2.5,
+         2
+        ]
+       },
+       {
+        "id": "H3",
+        "el": "H",
+        "at": [
+         3.5,
+         2
+        ]
+       },
+       {
+        "id": "Br",
+        "el": "Br",
+        "at": [
+         5,
+         1
+        ]
+       }
+      ],
+      "bonds": [
+       {
+        "a": "Ho",
+        "b": "O"
+       },
+       {
+        "a": "C",
+        "b": "H1"
+       },
+       {
+        "a": "C",
+        "b": "H2"
+       },
+       {
+        "a": "C",
+        "b": "H3"
+       },
+       {
+        "a": "C",
+        "b": "Br"
+       }
+      ],
+      "steps": [
+       {
+        "arrows": [
+         {
+          "from": "O",
+          "to": "C"
+         },
+         {
+          "from": "C-Br",
+          "to": "Br"
+         }
+        ],
+        "note": "Hydroxide attacks carbon from the side opposite bromine as the C–Br bond breaks, in one step: bromide leaves with both electrons."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+# Every release arrives as a pull request holding finished app files. Merging
+# it is what publishes, so everything here has to be green first.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    # Pinned with Playwright below: a pinned Playwright only knows the systems
+    # that existed when it shipped. Move both together.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.base_ref }}
+          path: .before
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Only app files are here
+        run: node .github/checks/files.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: A phone with both apps on it gets this update and keeps everything
+        run: node .github/checks/update.mjs .before .
+
+  arborous:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: changed
+        name: Did Arborous change?
+        run: |
+          git diff --quiet "origin/${{ github.base_ref }}...HEAD" -- study-app arborous .github/checks/arborous && echo "yes=false" >> "$GITHUB_OUTPUT" || echo "yes=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.changed.outputs.yes == 'true'
+        with:
+          node-version: 22
+      - if: steps.changed.outputs.yes == 'true'
+        name: Walk every screen and every way to study
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node .github/checks/serve.mjs . 8123 &
+          sleep 1
+          cd .github/checks/arborous
+          node scripts/app-check.mjs --url http://localhost:8123/study-app/ --finish --out "$RUNNER_TEMP/walk"
+          node scripts/app-check.mjs --url http://localhost:8123/study-app/ --course scripts/__fixtures__/onfigure.study.json --only practice --taps 40 --every-figure-card --out "$RUNNER_TEMP/figures"
+      - if: steps.changed.outputs.yes == 'true'
+        name: Not slower to open or bigger than what is live, without a reason
+        env:
+          # Through the environment, never pasted into the script.
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
+          git worktree add -q "$RUNNER_TEMP/live" "origin/${{ github.base_ref }}"
+          test -d "$RUNNER_TEMP/live/study-app" || { echo "Nothing is live yet to compare with."; exit 0; }
+          node .github/checks/arborous/scripts/speed-check.mjs --base "$RUNNER_TEMP/live/study-app" --head "$PWD/study-app" --body-file "$RUNNER_TEMP/body.md"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.changed.outputs.yes == 'true'
+        with:
+          name: walk
+          path: ${{ runner.temp }}/walk
+          retention-days: 7
+          if-no-files-found: ignore

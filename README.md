@@ -1,0 +1,1 @@
+The finished files of two web apps, [Arborous](https://lilshaum.github.io/arborous/) and [Kittycal](https://lilshaum.github.io/kittycal/), as a browser loads them. They are built elsewhere and copied here; nothing is edited by hand.
