@@ -1,9 +1,10 @@
-# Every release arrives as a pull request holding finished app files. Merging
-# it is what publishes, so everything here has to be green first.
+# Every release arrives as a branch holding finished app files. Once everything
+# here is green, that same commit becomes main, which is what publishes it.
 name: Checks
 
 on:
-  pull_request:
+  push:
+    branches-ignore: [main]
 
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.base_ref }}
+          ref: main
           path: .before
       - uses: actions/setup-node@v5
         with:
@@ -44,7 +45,7 @@ jobs:
       - id: changed
         name: Did Arborous change?
         run: |
-          git diff --quiet "origin/${{ github.base_ref }}...HEAD" -- study-app arborous .github/checks/arborous && echo "yes=false" >> "$GITHUB_OUTPUT" || echo "yes=true" >> "$GITHUB_OUTPUT"
+          git diff --quiet origin/main...HEAD -- study-app arborous .github/checks/arborous && echo "yes=false" >> "$GITHUB_OUTPUT" || echo "yes=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v5
         if: steps.changed.outputs.yes == 'true'
         with:
@@ -61,12 +62,9 @@ jobs:
           node scripts/app-check.mjs --url http://localhost:8123/study-app/ --course scripts/__fixtures__/onfigure.study.json --only practice --taps 40 --every-figure-card --out "$RUNNER_TEMP/figures"
       - if: steps.changed.outputs.yes == 'true'
         name: Not slower to open or bigger than what is live, without a reason
-        env:
-          # Through the environment, never pasted into the script.
-          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
-          git worktree add -q "$RUNNER_TEMP/live" "origin/${{ github.base_ref }}"
+          git log -1 --format=%B > "$RUNNER_TEMP/body.md"
+          git worktree add -q "$RUNNER_TEMP/live" origin/main
           test -d "$RUNNER_TEMP/live/study-app" || { echo "Nothing is live yet to compare with."; exit 0; }
           node .github/checks/arborous/scripts/speed-check.mjs --base "$RUNNER_TEMP/live/study-app" --head "$PWD/study-app" --body-file "$RUNNER_TEMP/body.md"
       - uses: actions/upload-artifact@v4

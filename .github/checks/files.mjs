@@ -22,10 +22,12 @@ for (const f of files) {
   for (const m of text.matchAll(/[\w.+-]+@[\w-]+\.(?:com|ca|org|net|edu|io)\b/g)) {
     if (!/@(example|email|users\.noreply\.github)\./.test(m[0])) wrong.push(`${f}: holds an email address`);
   }
+  if (f !== '.github/checks/files.mjs' && (/claude\.(ai|com)\/(code|chat|project|artifact|share)\b/i.test(text) || /\b(session|cse|chan|cmsg|trig|user)_[0-9][0-9A-Za-z]{17,}\b/.test(text))) wrong.push(`${f}: holds a link to a chat, or the id of one`);
   if (f !== '.github/checks/files.mjs' && /\b(sk-ant-|ghp_|github_pat_|AKIA[0-9A-Z]{16}|service_role|-----BEGIN [A-Z ]*PRIVATE KEY)/.test(text)) wrong.push(`${f}: holds something shaped like a key`);
 }
 for (const f of ['404.html', '.nojekyll', 'study-app/index.html', 'study-app/sw.js', 'arborous/index.html', 'arborous/sw.js', 'my-tasks/index.html', 'my-tasks/kittycal/index.html', 'my-tasks/kittycal/sw.js', 'kittycal/index.html', 'kittycal/sw.js']) {
-  if (!files.includes(f)) wrong.push(`${f}: missing`);
+  // --part: the very first build, put together one app at a time.
+  if (!files.includes(f) && !process.argv.includes('--part')) wrong.push(`${f}: missing`);
 }
 const kit = path.resolve('.github/checks/kittycal/site.mjs');
 if (fs.existsSync(kit)) {
